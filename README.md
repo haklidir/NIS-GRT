@@ -1,19 +1,25 @@
 # NIS-GRT
 
-Predicting the Geothermal Reservoir Temperatures with Hydrogeochemical Aspect by Using Machine Learning Algorithms 
+MATLAB code for estimating geothermal reservoir temperatures from hydrogeochemical measurements in Western Anatolia, Türkiye.
 
-In this study,  machine learning technique try to apply prediction of geothermal reservoir temperatures based on hydrogeochemistry data. A comparative study of an existing set of machine learning algorithms has been performed and both regression and classification approaches are used in this study. In the regression approach, the geothermal reservoir temperatures have been predicted as a numerical value. 
+The study compares two ways of reporting reservoir temperature. Regression gives a numerical estimate in °C. Classification assigns a temperature band defined in the study as low (20–40 °C), medium (40–60 °C) or high (above 60 °C).
 
-In the classification approach, we defined three main categories for the geothermal reservoir temperatures to  classify our data: Low (20-40 °C), medium (40-60 °C) and high (> 60 °C). The results have been obtained as categories and the models have been compared with their accuracy in this study.
+## Running the MATLAB scripts
 
-For regression approach, Linear Regression and Linear SVM models have been used. You can run these models. (ResTempReg.m)
+Both scripts expect `dataTrainZ` and `dataTestZ` in the MATLAB workspace. Load the training and test data for the selected task before running the script. Check the variable names in the supplied MAT files with `whos -file filename.mat`. Set the corresponding directory as the MATLAB current folder so the script can find its helper functions and test data.
 
-For classification approach, traditional machine learning classifiers (SVM and KNN) and advanced machine learning classifier (RNN) have been used. You can run these models. (ResTempClass.m)
+| Task | Entry point | Default model | Alternative |
+| --- | --- | --- | --- |
+| Regression | [ResTempReg.m](Regression/ResTempReg.m) | Linear regression | Linear support vector machine |
+| Classification | [ResTempClass.m](Classification/ResTempClass.m) | Support vector machine | k-nearest neighbours |
 
-It has been developed by Füsun S. Tut Haklıdır,  Mehmet Haklıdır
+To switch models, change both the training call and the corresponding prediction call in the script. The alternative lines are commented out.
 
-1 Istanbul Bilgi University, Department of Energy Systems Engineering, Eyüp Istanbul-Turkey
+The regression script reads `TempTest.txt` and plots predicted and measured temperatures. The classification script reads `TempTestClass.txt` and calls `plotConfMat` to display the confusion matrix. If that plotting helper is unavailable, inspect the matrix directly with `confusionmat(TempTestClass, TempTestPr)`.
 
-2 TUBITAK BILGEM, Gebze Kocaeli-Turkey
+The [Classification](Classification/) folder also contains the training and test preparation scripts for the recurrent neural network experiments.
 
-fusun.tut@bilgi.edu.tr, mehmet.haklidir@tubitak.gov.tr
+## Authors
+
+- Füsun S. Tut Haklıdır, Department of Energy Systems Engineering, Istanbul Bilgi University, Istanbul, Türkiye — fusun.tut@bilgi.edu.tr
+- Mehmet Haklıdır, TÜBİTAK BİLGEM, Gebze, Kocaeli, Türkiye — mehmet.haklidir@tubitak.gov.tr
